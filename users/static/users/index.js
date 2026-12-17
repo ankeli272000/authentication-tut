@@ -1,6 +1,6 @@
 const handleSubmit = async (event) => {
     event.preventDefault();
-    const username = document.querySelector("#username").value
+    const username = document.querySelector("#user_name").value
     const email = document.querySelector("#email").value
     const first_name = document.querySelector("#first_name").value
     const last_name = document.querySelector("#last_name").value
@@ -20,7 +20,7 @@ const handleSubmit = async (event) => {
     button.textContent = "loading...."
     
     try {
-        const res = await fetch("/api/register/", {
+        const res = await fetch("/api/create-account/", {
             method: "POST",
             credentials : "include",
             headers: {
@@ -37,7 +37,7 @@ const handleSubmit = async (event) => {
             message.textContent = data.message
             button.textContent= "Create Account"
             setTimeout(() => {
-                window.location.href = "/sign-in/"
+                window.location.href = "/login/"
             }, 3000);
         } else{
             message.style.color = "#ff1000"
@@ -50,21 +50,37 @@ const handleSubmit = async (event) => {
         console.log(error)
     } finally{
         setTimeout(() => {
+            button.textContent= "Create Account"
             message.textContent = ""
         }, 5000);
     }
 }
 
 async function getUser() {
+    const User_id = localStorage.getItem("user_id")
+    const token = localStorage.getItem("accessToken")
+    if (!token) {
+        setTimeout(() => {
+            window.location.href = "/login/"
+        }, 2000);
+        return;
+    }
     try {
-        const res = await fetch(`/api/user/${user.id}`, {
+        const res = await fetch(`/api/user/${User_id}`, {
             method: "GET",
             headers: {
-                "Content-Type" : "application/json"
+                "Content-Type" : "application/json",
+                 "authorization": `Bearer ${token}`
             }
         })
 
         const data = await res.json()
+
+
+        if (res.status === 401){
+            window.location.href = "/login/"
+        }
+        console.log(data)
     } catch (error) {
         console.log(error)
     }
@@ -118,7 +134,7 @@ async function getUsers() {
 
 const LoginUser = async (event) => {
     event.preventDefault()
-    const username = document.querySelector("#username").value
+    const username = document.querySelector("#user_name").value
     const password = document.querySelector("#password").value
     const button = document.querySelector("#btn")
     const formData = {
@@ -130,7 +146,7 @@ const LoginUser = async (event) => {
 
     button.textContent = "loading..."
     try {
-        const res = await fetch("/api/sign-in/", {
+        const res = await fetch("/api/login/", {
             method: "POST",
             credentials: "include",
             headers: {
@@ -147,6 +163,7 @@ const LoginUser = async (event) => {
             message.style.textTransform = "capitalize"
             message.textContent = data.message
             localStorage.setItem("accessToken", data.tokens.access_token)
+            localStorage.setItem('user_id', data.user.id)
             setTimeout(() => {
                 window.location.href = "/users/"
             }, 5000)
@@ -163,11 +180,20 @@ const LoginUser = async (event) => {
     } finally{
          button.textContent = "Login to your account"
         setTimeout(() => {
+            button.textContent= "Create Account"
             message.textContent = ""
         }, 5000);
     }
 }
 
 if (window.location.pathname === "/users/"){
-    getUsers()
+    getUser()
 } 
+
+
+// async function getAllUsers() {
+//     const token = localStorage.getItem("accessToken")
+//     const allUsers= document.querySelector(".allUsers")
+// }
+
+

@@ -20,8 +20,12 @@ from users import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('create-account/', views.create_account),
-    path('api/sign-up/', views.sign_up),
+    path('api/create-account/', views.create_account),
+    path('sign-up/', views.sign_up),
     path('api/get-all-users/', views.getAllUsers),
     path('api/login/', views.sign_in),
+    path('api/user/<int:user_id>/', views.get_user_by_id),
+    path('login/', views.login_page),
+    path('users/', views.user_page),
+    path('all_users/', views.all_users)
 ]

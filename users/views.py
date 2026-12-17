@@ -34,6 +34,12 @@ def sign_up(request):
 
 def login_page(request):
     return render(request, 'users/login.html')
+
+def user_page(request):
+    return render(request, 'users/users.html')
+
+def all_users(request):
+    return render(request, 'users/all_users.html')
  
 @csrf_exempt
 # 
@@ -207,3 +213,37 @@ def sign_in(request):
                 "success": False,
                 "message": "Invalid JSON data"
             }, status=400)
+    else:
+        return JsonResponse({
+            "success": False,
+            "message": "Method not allowed"
+        }, status=405)
+        
+
+# this is for getuser from database
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def get_user_by_id(request, user_id):
+    try:
+        user = User.objects.get(id=user_id)
+        if not user:
+            return JsonResponse({
+                "success": False,
+                "message": "User does not exist"
+            }, status=402)
+        return JsonResponse(
+            {
+                "firstName": user.first_name,
+                "lastName": user.last_name,
+                "email": user.email,
+                
+            }
+        )
+        
+    except json.JSONDecodeError:
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid JSON data"
+        }, status=400)
+        
+
