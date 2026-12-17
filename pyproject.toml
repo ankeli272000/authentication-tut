@@ -12,4 +12,4 @@ dependencies = [
 
 
 [tool.vercel]
-entrypoint = "root.wsgi:application"
+entrypoint = "main.wsgi:application"

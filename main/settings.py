@@ -30,7 +30,7 @@ SECRET_KEY = 'django-insecure-g_!ml4j^9&827)ab!mt%p02z&&2m=m26m)d6aueypp2q-hc3yr
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    
+    "authentication-tut.onrender.com"
 ]
 
 
